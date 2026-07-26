@@ -15,3 +15,6 @@ coverage/
 spec/dummy/db/*.sqlite*
 spec/dummy/log/*.log
 spec/dummy/tmp/
+
+# Ignore codegraph db
+/.codegraph
