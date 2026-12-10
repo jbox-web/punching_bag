@@ -117,9 +117,12 @@ RSpec.describe PunchingBag do
     end
 
     context 'when a punch references a model class that no longer exists' do
+      # A punch cannot be created for an unknown type: the model validates its
+      # punchable. Such rows only appear once the class is renamed or removed,
+      # so retarget an existing punch without going through validations.
       before do
         create_punch(old_day)
-        Punch.create!(punchable_type: 'NoSuchModel', punchable_id: 1, starts_at: old_day)
+        create_punch(old_day).update_column(:punchable_type, 'NoSuchModel')
       end
 
       it 'skips the unknown type instead of raising' do
@@ -128,9 +131,13 @@ RSpec.describe PunchingBag do
     end
 
     context 'when a punch is orphaned (its punchable was deleted)' do
+      # An orphan cannot be created directly either: it is what remains once
+      # the punchable row is deleted without its punches.
       before do
         create_punch(old_day)
-        Punch.create!(punchable_type: 'Article', punchable_id: 999_999, starts_at: old_day)
+        deleted = Article.create!(title: 'Deleted', content: 'Gone')
+        Punch.create!(punchable: deleted, starts_at: old_day)
+        Article.where(id: deleted.id).delete_all
       end
 
       it 'skips the orphan instead of raising' do
