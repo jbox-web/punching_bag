@@ -15,7 +15,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### Multi-Rails testing (Appraisal)
 
-CI runs the suite against Rails 7.2 / 8.0 / 8.1 via the generated bundles in `gemfiles/`:
+CI runs the suite against Rails 8.1 via the generated bundles in `gemfiles/`:
 
 - `BUNDLE_GEMFILE=gemfiles/rails_8.1.gemfile bin/rspec` — run against a specific Rails.
 - Edit `Appraisals`, then `bin/appraisal install` to regenerate `gemfiles/*.gemfile`. Never hand-edit the generated gemfiles.
