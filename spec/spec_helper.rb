@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'simplecov'
-require 'simplecov_json_formatter'
 
 # Start SimpleCov before any measured code is required, so line-level and
 # branch-level execution during load (class bodies, engine initializers) is
