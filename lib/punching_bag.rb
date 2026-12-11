@@ -44,8 +44,18 @@ module PunchingBag
   end
 
   def self.logger
-    @logger ||= Logger.new($stdout)
+    @logger || default_logger
   end
+
+  # A Logger is not shareable: the default one is kept per Ractor rather than
+  # in a module-level instance variable, which only the main Ractor may write.
+  # JRuby and TruffleRuby have no Ractor.
+  def self.default_logger
+    return @default_logger ||= Logger.new($stdout) unless defined?(Ractor)
+
+    Ractor.current[:punching_bag_logger] ||= Logger.new($stdout)
+  end
+  private_class_method :default_logger
 
   def self.logger=(logger)
     @logger = logger
